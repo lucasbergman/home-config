@@ -36,6 +36,29 @@
       pkgs.wf-recorder
       pkgs.wl-clipboard
 
+      # Adapted from Omarchy's omarchy-hyprland-window-pop: pop a window out
+      # (float, resize, center, pin across workspaces) or tile it back in.
+      (pkgs.writeShellApplication {
+        name = "hypr-window-pop";
+        runtimeInputs = [ pkgs.jq ];
+        text = ''
+          width=''${1:-1300}
+          height=''${2:-900}
+
+          read -r pinned addr < <(hyprctl activewindow -j | jq -r '"\(.pinned // false) \(.address // "")"')
+          [[ -n $addr ]] || exit 0
+          window="address:$addr"
+
+          if [[ $pinned == "true" ]]; then
+            hyprctl --batch \
+              "dispatch pin $window ; dispatch togglefloating $window ; dispatch tagwindow -pop $window"
+          else
+            hyprctl --batch \
+              "dispatch togglefloating $window ; dispatch resizewindowpixel exact $width $height,$window ; dispatch centerwindow ; dispatch pin $window ; dispatch alterzorder top,$window ; dispatch tagwindow +pop $window"
+          fi
+        '';
+      })
+
       (mypkgs.moneydance.override {
         clientJdk = pkgs.openjdk21.override { enableJavaFX = true; };
       })
@@ -73,6 +96,14 @@
         background-opacity = 0.95;
         cursor-style = "block";
         cursor-style-blink = false;
+        confirm-close-surface = false;
+        resize-overlay = "never";
+        shell-integration-features = "no-cursor,ssh-env";
+        async-backend = "epoll";
+        keybind = [
+          "shift+enter=csi:13;2u"
+          "alt+shift+enter=csi:13;4u"
+        ];
       };
     };
 
@@ -91,6 +122,12 @@
     };
 
     services.hyprpolkitagent.enable = true;
+
+    services.swayosd = {
+      enable = true;
+      stylePath = ./swayosd.css;
+      topMargin = 0.85;
+    };
 
     services.mako = {
       enable = true;

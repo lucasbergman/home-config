@@ -1,0 +1,43 @@
+window#osd {
+    border-radius: 12px;
+    border: 2px solid rgba(122, 162, 247, 0.7);
+    background-color: rgba(26, 27, 38, 0.9);
+}
+
+#container {
+    margin: 14px 18px;
+}
+
+image,
+label {
+    color: #c0caf5;
+    font-family: "JetBrainsMono NF", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+progressbar:disabled,
+image:disabled {
+    opacity: 0.5;
+}
+
+progressbar {
+    min-height: 6px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+}
+
+trough {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: rgba(65, 72, 104, 0.6);
+}
+
+progress {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: linear-gradient(90deg, #7aa2f7, #bb9af7);
+}
