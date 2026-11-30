@@ -40,7 +40,7 @@
           "custom/logo" = {
             format = ""; # nf-linux-nixos
             tooltip = false;
-            on-click = "wofi --show run";
+            on-click = "pkill -x wofi || wofi --show drun --prompt 'Search...'";
           };
 
           "hyprland/workspaces" = {
@@ -213,5 +213,8 @@
       };
       style = builtins.readFile ./waybar.css;
     };
+
+    # Prevent rapid restart loops from tripping start-limit-hit across session restarts
+    systemd.user.services.waybar.Service.RestartSec = 3;
   };
 }

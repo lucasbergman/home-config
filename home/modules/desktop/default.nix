@@ -82,14 +82,15 @@
         width = 480;
         height = 360;
         prompt = "Search...";
-        show = "run";
-        mode = "run";
+        show = "drun";
         insensitive = true;
         allow_images = true;
         image_size = 24;
       };
       style = builtins.readFile ./wofi.css;
     };
+
+    services.hyprpolkitagent.enable = true;
 
     services.mako = {
       enable = true;

@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -9,16 +8,9 @@
   config = lib.mkIf config.slb.isDesktop {
     programs.hyprlock = {
       enable = true;
-      package = pkgs.hyprlock.overrideAttrs (oldAttrs: {
-        dontStrip = true;
-        cmakeBuildType = "Debug";
-      });
       settings = {
         general = {
-          disable_loading = true;
-          grace = 0;
           hide_cursor = true;
-          no_fade_in = false;
           ignore_empty_input = true;
         };
 
@@ -64,7 +56,7 @@
             valign = "center";
           }
           {
-            text = "cmd[perspective] date +'%A, %B %d'";
+            text = "cmd[update:60000] date +'%A, %B %d'";
             color = "rgba(122, 162, 247, 0.9)";
             font_size = 20;
             font_family = "JetBrainsMono Nerd Font";

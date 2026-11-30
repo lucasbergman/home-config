@@ -1,7 +1,7 @@
 {
   monitor = ",preferred,auto,auto";
   "$terminal" = "ghostty";
-  "$menu" = "wofi --show run --prompt 'Search...'";
+  "$menu" = "pkill -x wofi || wofi --show drun --prompt 'Search...'";
 
   xwayland.force_zero_scaling = true;
 
@@ -143,7 +143,6 @@
     "$mainMod, V, togglefloating,"
     "$mainMod, T, togglefloating,"
     "$mainMod, P, pseudo,"
-    "$mainMod, J, layoutmsg, togglesplit"
     "$mainMod, Backslash, layoutmsg, togglesplit"
 
     # Groups / Tabs
@@ -156,6 +155,7 @@
     "$mainMod, H, movefocus, l"
     "$mainMod, L, movefocus, r"
     "$mainMod, K, movefocus, u"
+    "$mainMod, J, movefocus, d"
     "$mainMod, Left, movefocus, l"
     "$mainMod, Right, movefocus, r"
     "$mainMod, Up, movefocus, u"
@@ -170,16 +170,6 @@
     "$mainMod SHIFT, Right, movewindow, r"
     "$mainMod SHIFT, Up, movewindow, u"
     "$mainMod SHIFT, Down, movewindow, d"
-
-    # Window Resizing (Vi-keys & Arrows)
-    "$mainMod CTRL, H, resizeactive, -40 0"
-    "$mainMod CTRL, L, resizeactive, 40 0"
-    "$mainMod CTRL, K, resizeactive, 0 -40"
-    "$mainMod CTRL, J, resizeactive, 0 40"
-    "$mainMod CTRL, Left, resizeactive, -40 0"
-    "$mainMod CTRL, Right, resizeactive, 40 0"
-    "$mainMod CTRL, Up, resizeactive, 0 -40"
-    "$mainMod CTRL, Down, resizeactive, 0 40"
 
     # Cycle Windows
     "ALT, Tab, cyclenext,"
@@ -233,8 +223,20 @@
 
     # Screenshot & Utilities
     ", Print, exec, grim - | wl-copy"
-    "$mainMod SHIFT, S, exec, grim -g \"$(slurp)\" - | wl-copy"
+    "SHIFT, Print, exec, grim -g \"$(slurp)\" - | wl-copy"
     "$mainMod, Print, exec, pkill hyprpicker || hyprpicker -a"
+  ];
+
+  binde = [
+    # Window Resizing (Vi-keys & Arrows, repeating)
+    "$mainMod CTRL, H, resizeactive, -40 0"
+    "$mainMod CTRL, L, resizeactive, 40 0"
+    "$mainMod CTRL, K, resizeactive, 0 -40"
+    "$mainMod CTRL, J, resizeactive, 0 40"
+    "$mainMod CTRL, Left, resizeactive, -40 0"
+    "$mainMod CTRL, Right, resizeactive, 40 0"
+    "$mainMod CTRL, Up, resizeactive, 0 -40"
+    "$mainMod CTRL, Down, resizeactive, 0 40"
   ];
 
   bindl = [
@@ -264,9 +266,10 @@
   windowrule = [
     {
       name = "float-pavucontrol";
-      "match:class" = "pavucontrol";
+      "match:class" = "^(org\\.pulseaudio\\.)?pavucontrol$";
       float = true;
       center = true;
+      size = "875 600";
     }
     {
       name = "float-portal";
