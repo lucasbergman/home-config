@@ -20,6 +20,13 @@
       };
     };
 
+    ssh_host_ca_key = {
+      secret_id = "ssh-host-ca-key";
+      replication = {
+        auto = { };
+      };
+    };
+
     rats_api_key = {
       secret_id = "rats-api-key";
       replication = {
