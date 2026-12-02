@@ -32,3 +32,39 @@ $ sudo install -m 440 -o 0 -g nebula-bergnet NEWHOST.priv.bergman.house.key /etc
 $ sudo install -m 444 -o 0 -g nebula-bergnet NEWHOST.priv.bergman.house.crt /etc/nebula-bergnet-host.crt
 $ sudo systemctl restart nebula@bergnet.service
 ```
+
+## SSH Host CA
+
+Host certificates are signed with a P-384 SSH CA key whose private key is stored in GCP
+Secret Manager (`ssh-host-ca-key` in `bergmans-services`, provisioned via
+`assets/secrets.nix`).
+
+One-time CA setup (after `nix run .#terraform-apply` creates the secret):
+
+```shell
+$ tmpdir=$(mktemp -d)
+$ ssh-keygen -t ecdsa -b 384 -f "$tmpdir/ssh_host_ca" -C "bergman-ssh-host-ca"
+$ gcloud secrets versions add ssh-host-ca-key \
+    --project=bergmans-services \
+    --data-file="$tmpdir/ssh_host_ca"
+$ cp "$tmpdir/ssh_host_ca.pub" nixos/common/global/ssh-host-ca.pub
+$ rm -rf "$tmpdir"
+```
+
+On non-NixOS clients (macOS, Windows, phone), add one line to `~/.ssh/known_hosts`:
+
+```text
+@cert-authority bergman.house,*.bergman.house,*.bergmans.us,10.7.1.* <contents of ssh-host-ca.pub>
+```
+
+Sign a host's public keys (repeat after provisioning or rotating host keys) using
+[`scripts/ssh-sign-host-keys.sh`](../../scripts/ssh-sign-host-keys.sh):
+
+```shell
+$ ./scripts/ssh-sign-host-keys.sh NEWHOST   # or "all"
+```
+
+The script fetches `ssh-host-ca-key` from GCP Secret Manager, copies the host's public
+keys, signs them with the host's principals, and places the resulting `*-cert.pub` files
+in `nixos/hosts/<host>/` (where `nixos/common/global/ssh.nix` automatically wires them
+into `sshd`). Stage/commit the new certs and redeploy the host.
