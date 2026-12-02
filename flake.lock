@@ -128,11 +128,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781884025,
-        "narHash": "sha256-0y90b0SsDzqMDY8apekx4IoM0Yd3aj3TkrJjaBoBUdA=",
+        "lastModified": 1796240799,
+        "narHash": "sha256-Ca8I7ZmcHJVJG7wFQ7iWS1w0fIM1AMoMb2e/QvyT5co=",
         "ref": "refs/heads/main",
-        "rev": "1f029a7c17b6ee04df57563b2300a40043c21b60",
-        "revCount": 46,
+        "rev": "2c2e87ae65ebcdf6ed7459620047777b48707646",
+        "revCount": 52,
         "type": "git",
         "url": "ssh://git@github.com/lucasbergman/idiotbox.git"
       },

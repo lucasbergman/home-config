@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   imports = [
     ./home_assistant.nix
@@ -10,8 +10,6 @@
     ./unbound.nix
     ./unifi_cert.nix
   ];
-
-  virtualisation.oci-containers.backend = "podman";
 
   users.users.idiotbox = {
     group = "idiotbox";
@@ -28,8 +26,9 @@
     enable = true;
     user = "idiotbox";
     group = "idiotbox";
-    pod = "idiotbox";
-    dependsOn = [ "idiotbox-vpn" ];
+    networkNamespace = "mullvad";
+    dependsOn = [ "mullvad-netns.service" ];
+    rpcListenAddress = config.slb.nebula.ip;
     mediaDirectory = "/storage/media";
   };
 }
