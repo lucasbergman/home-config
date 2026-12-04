@@ -254,6 +254,7 @@
           email = "lucas@bergmans.us";
           dnsProvider = "gcloud";
           environmentFile = infoPath;
+          keyType = "ec384";
         };
 
         certs."${cfg.acmeHostName}" = { };
