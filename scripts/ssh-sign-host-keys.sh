@@ -42,6 +42,10 @@ declare -A HOST_SSH_DIR=(
     ["hedwig"]="/persist/etc/ssh"
 )
 
+declare -A HOST_SSH_TARGET=(
+    ["spot"]="spot.bergmans.us"
+)
+
 mapfile -t HOSTS < <(printf '%s\n' "${!HOST_PRINCIPALS[@]}" | sort)
 
 if [[ -z $TARGET_HOST ]]; then
@@ -73,7 +77,7 @@ sign_host() {
     local host="$1"
     local principals="${HOST_PRINCIPALS[$host]}"
     local ssh_dir="${HOST_SSH_DIR[$host]:-/etc/ssh}"
-    local ssh_target="${SSH_HOST:-${host}.priv.bergman.house}"
+    local ssh_target="${SSH_HOST:-${HOST_SSH_TARGET[$host]:-${host}.priv.bergman.house}}"
     local workdir="$TMPDIR/$host"
     local dest_dir="${REPO_DIR}/nixos/hosts/${host}"
 
