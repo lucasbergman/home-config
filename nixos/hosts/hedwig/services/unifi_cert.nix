@@ -16,7 +16,7 @@ in
 
   security.acme.certs."${certDomain}" = {
     # UniFi (and Java keystore?) hates EC keys
-    keyType = "rsa2048";
+    keyType = "rsa4096";
 
     # It seems like unifi-core watches its config files with inotify,
     # so we have to turn it off while we scribble over them
