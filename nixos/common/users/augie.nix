@@ -3,7 +3,7 @@
   users.users.augie = {
     isNormalUser = true;
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICKp8gh09VlAfLM/IBM7z0xgwz6kD+XHw4H+vkx+VUc8 augie@home"
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBElMz2sQ7FhOYqa1+/V2UPCZF4wrZiDETLHP41ug8OiuGfaa11zlLijBLQ5GrG2Je3EnWHlEgKQ1rSWjBR0f9zzd3Gy6+rejXxTDhU6n7T5tSUYjnVWVPNtU09iQTEhsZQ== augie@home"
     ];
   };
 }
