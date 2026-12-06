@@ -1,4 +1,9 @@
-{ config, pkgs-unstable, ... }:
+{
+  config,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 let
   mediaDirectory = "/storage/media/photos";
   externalHost = "photos.bergman.house";
@@ -6,6 +11,10 @@ let
   serverHostAddr = "192.168.101.3";
 in
 {
+  # Explicitly pin PostgreSQL 18; hedwig's stateVersion = "23.05" defaulted to
+  # postgresql_14, which is EOL and removed in NixOS 26.11.
+  services.postgresql.package = pkgs.postgresql_18;
+
   services.immich = {
     enable = true;
     package = pkgs-unstable.immich;
