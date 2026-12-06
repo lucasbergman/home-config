@@ -7,10 +7,6 @@
     secretPath = "projects/bergmans-services/secrets/home-assistant-secrets-file/versions/3";
   };
 
-  nixpkgs.config.permittedInsecurePackages = [
-    "python3.13-ecdsa-0.19.1"
-  ];
-
   services.home-assistant = {
     enable = true;
     extraPackages = ps: [ ps.grpcio ];

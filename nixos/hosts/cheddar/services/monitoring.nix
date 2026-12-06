@@ -181,7 +181,9 @@ in
           }
           {
             name = "pagerduty";
-            pagerduty_configs = [ { service_key = "$PAGERDUTY_SERVICE_KEY"; } ];
+            pagerduty_configs = [
+              { service_key_file = "/run/credentials/alertmanager.service/pagerduty-key"; }
+            ];
           }
         ];
       };
@@ -196,9 +198,6 @@ in
   systemd.services.alertmanager = {
     after = [ "nebula@bergnet.service" ];
     wants = [ "nebula@bergnet.service" ];
-    preStart = lib.mkBefore ''
-      export PAGERDUTY_SERVICE_KEY="$(cat "$CREDENTIALS_DIRECTORY/pagerduty-key")"
-    '';
   };
 
   networking.firewall.extraInputRules = lib.mkAfter ''

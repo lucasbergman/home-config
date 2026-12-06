@@ -72,11 +72,11 @@ in
       ];
 
       HostKeyAlgorithms = lib.concatStringsSep "," [
-        "ssh-mldsa44-ed25519-cert-v01@openssh.com"
+        "ssh-mldsa44-ed25519-cert"
         "ecdsa-sha2-nistp384-cert-v01@openssh.com"
         "ecdsa-sha2-nistp521-cert-v01@openssh.com"
         "rsa-sha2-512-cert-v01@openssh.com"
-        "ssh-mldsa44-ed25519@openssh.com"
+        "ssh-mldsa44-ed25519"
         "ecdsa-sha2-nistp384"
         "ecdsa-sha2-nistp521"
         "rsa-sha2-512"
@@ -85,7 +85,7 @@ in
       # Reject P-256 and weak RSA; prefer PQ-hybrid, P-384/P-521, or RSA-SHA2-512.
       # TODO: Remove ssh-ed25519 once all user keys in nixos/common/users/ are rotated.
       PubkeyAcceptedAlgorithms = lib.concatStringsSep "," [
-        "ssh-mldsa44-ed25519@openssh.com"
+        "ssh-mldsa44-ed25519"
         "ecdsa-sha2-nistp384"
         "ecdsa-sha2-nistp521"
         "rsa-sha2-512"

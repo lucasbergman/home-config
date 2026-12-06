@@ -17,7 +17,7 @@ in
         interface-action = [
           "enp3s0 allow"
         ]
-        ++ lib.optional hasNebula "nebula.bergnet allow";
+        ++ lib.optional hasNebula "${nebulaIp} allow";
         # Allow binding to the Nebula IP address even if the nebula.bergnet interface
         # is not yet created/up at startup (uses Linux IP_FREEBIND socket option)
         ip-freebind = true;

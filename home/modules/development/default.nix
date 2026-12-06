@@ -29,7 +29,7 @@
         enable = true;
         package =
           let
-            emacsPackage = if slb.isDesktop then pkgs.emacs30-pgtk else pkgs.emacs30-nox;
+            emacsPackage = if slb.isDesktop then pkgs.emacs-pgtk else pkgs.emacs-nox;
           in
           (pkgs.emacsPackagesFor emacsPackage).emacsWithPackages (
             epkgs: with epkgs; [

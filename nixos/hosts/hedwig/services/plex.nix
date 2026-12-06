@@ -3,15 +3,6 @@
   services.plex = {
     enable = true;
     dataDir = "/storage/media/plex-data";
-    package = pkgs.plex.override {
-      plexRaw = pkgs.plexRaw.overrideAttrs (prev: rec {
-        version = "1.43.5.11079-b3b13e506";
-        src = pkgs.fetchurl {
-          url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/${prev.pname}_${version}_amd64.deb";
-          hash = "sha256-dOmnHJfgbW6SXMQ5gnkUH9g47p30RvkOdpYU+iyHogY=";
-        };
-      });
-    };
   };
 
   # Plex serves its data from /storage

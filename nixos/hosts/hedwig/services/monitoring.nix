@@ -12,7 +12,6 @@ in
     let
       promcfg = config.services.prometheus;
       unpollercfg = config.slb.unpoller;
-      hasscfg = config.services.home-assistant.config;
     in
     {
       enable = true;
@@ -84,7 +83,7 @@ in
         }
         {
           job_name = "hass";
-          static_configs = [ { targets = [ "[::1]:${toString hasscfg.http.server_port}" ]; } ];
+          static_configs = [ { targets = [ "[::1]:8123" ]; } ];
           metrics_path = "/api/prometheus";
           relabel_configs = [
             {
