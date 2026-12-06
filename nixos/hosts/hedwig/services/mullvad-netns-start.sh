@@ -46,5 +46,5 @@ ip netns exec "$NETNS_NAME" wg set "$WG_INTERFACE" \
     endpoint "$peer_endpoint" \
     allowed-ips 0.0.0.0/0 \
     persistent-keepalive 25
-ip -n "$NETNS_NAME" link set "$WG_INTERFACE" up
+ip -n "$NETNS_NAME" link set "$WG_INTERFACE" mtu 1320 up
 ip -n "$NETNS_NAME" route add default dev "$WG_INTERFACE"
