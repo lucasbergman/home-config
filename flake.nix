@@ -116,7 +116,6 @@
                   "discord"
                   "discord-unwrapped"
                   "google-chrome"
-                  "intellij-idea"
                   "vscode"
                 ];
             };
