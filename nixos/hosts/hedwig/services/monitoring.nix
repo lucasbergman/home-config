@@ -182,6 +182,16 @@ in
       };
     };
 
+  systemd.services.prometheus = {
+    after = [ "nebula@bergnet.service" ];
+    wants = [ "nebula@bergnet.service" ];
+  };
+
+  systemd.services.alertmanager = {
+    after = [ "nebula@bergnet.service" ];
+    wants = [ "nebula@bergnet.service" ];
+  };
+
   systemd.services.prom-wan-ip-probe = {
     description = "STUN WAN IP and DNS match prober";
     serviceConfig = {

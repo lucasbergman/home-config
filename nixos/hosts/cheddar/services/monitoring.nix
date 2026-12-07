@@ -188,9 +188,18 @@ in
     };
   };
 
-  systemd.services.alertmanager.preStart = lib.mkBefore ''
-    export PAGERDUTY_SERVICE_KEY="$(cat "$CREDENTIALS_DIRECTORY/pagerduty-key")"
-  '';
+  systemd.services.prometheus = {
+    after = [ "nebula@bergnet.service" ];
+    wants = [ "nebula@bergnet.service" ];
+  };
+
+  systemd.services.alertmanager = {
+    after = [ "nebula@bergnet.service" ];
+    wants = [ "nebula@bergnet.service" ];
+    preStart = lib.mkBefore ''
+      export PAGERDUTY_SERVICE_KEY="$(cat "$CREDENTIALS_DIRECTORY/pagerduty-key")"
+    '';
+  };
 
   networking.firewall.extraInputRules = lib.mkAfter ''
     counter drop comment "nixos-fw-input"
