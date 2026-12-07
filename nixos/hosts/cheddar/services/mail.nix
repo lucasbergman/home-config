@@ -57,6 +57,13 @@ let
     "jwz.org"
   ];
 
+  # Store whitelist domains in a map file because local.d/whitelist.conf merges
+  # into upstream's default WHITELIST_DKIM/WHITELIST_SPF map lists, where bare
+  # domain strings fail with "invalid map fetching protocol".
+  trustedNerdDomainsMap = pkgs.writeText "trusted-nerd-domains.map" (
+    lib.concatStringsSep "\n" trustedNerdDomains + "\n"
+  );
+
   # Store multimap regexps in files rather than inline /.../ strings, because
   # rspamd's lua_maps treats map entries starting with "/" as filesystem paths.
   onmicrosoftRegexMap = pkgs.writeText "onmicrosoft.regexp" ''
@@ -449,6 +456,7 @@ in
         bindSockets = [ "[::1]:11334" ];
         extraConfig = ''
           password = "$2$zsjqsssfx9bnh5r15eayryk8awtqi1sk$ycqd9jpom1n7enuqnfy77t613rhwb7za4u94gkaeaxn1361zf1qb";
+          allow_file_and_shm_inputs = false;
         '';
       };
       rspamd_proxy = {
@@ -458,6 +466,7 @@ in
           "127.0.0.1:11332"
         ];
         extraConfig = ''
+          allow_file_and_shm_inputs = false;
           upstream "local" {
             default = yes;
             self_scan = yes;
@@ -542,17 +551,13 @@ in
         rules {
           "WHITELIST_DKIM" = {
             valid_dkim = true;
-            domains = [
-              ${lib.concatMapStringsSep "\n      " (d: ''"${d}",'') trustedNerdDomains}
-            ];
+            domains = [ "${trustedNerdDomainsMap}" ];
             score = -15.0;
             description = "Mail cryptographically signed by trusted domain";
           }
           "WHITELIST_SPF" = {
             valid_spf = true;
-            domains = [
-              ${lib.concatMapStringsSep "\n      " (d: ''"${d}",'') trustedNerdDomains}
-            ];
+            domains = [ "${trustedNerdDomainsMap}" ];
             score = -10.0;
             description = "Mail from authorized SPF IP of trusted domain";
           }
