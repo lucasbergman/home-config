@@ -1,12 +1,10 @@
 {
   lib,
   pkgs,
-  vscode-server,
   ...
 }:
 {
   imports = [
-    vscode-server.homeModules.default
     ./desktop
     ./development
     ./fastmail-backup

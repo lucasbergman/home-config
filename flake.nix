@@ -47,11 +47,6 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    vscode-server = {
-      url = "github:nix-community/nixos-vscode-server";
-      inputs.flake-parts.follows = "flake-parts";
-    };
   };
 
   outputs =
@@ -67,7 +62,6 @@
       idiotbox,
       terranix,
       treefmt-nix,
-      vscode-server,
       ...
     }:
     let
@@ -79,7 +73,6 @@
           modules = [ ./home/modules ] ++ extraModules;
           pkgs = nixpkgs.legacyPackages.${system};
           extraSpecialArgs = {
-            inherit vscode-server;
             pkgs-unstable = import nixpkgs-unstable {
               inherit system;
               config.allowUnfree = true;
