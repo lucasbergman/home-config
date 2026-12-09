@@ -1,5 +1,6 @@
 {
-    "home-server": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICxQDnZ2MZ0Q+APiJ7u3MnJ+T23uNTkwyf5R6YJwzX49 lucas@hedwig",
+    "home-desktop": "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBD9aY70arWkfiR/6MWcynlRsIK+r2DUCoJ5m2UVmq4UAZFJTM6vkVgSQt6UxnyWM4d8HSyuWPcsf0GU1w4SAF2mZVjgVUCXrjRwIi/3/MbyaSQF+ODacQHX0BjVTsNzlkw== lucas@snowball",
+    "home-server": "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBK20mUURccHD9VbpVMPknHrbI/9sLDszxcNtzIBlddXCO7D1DJSmni8zPTjbRR3aXR3vwuis59Rnm84MA9hVPuyjQCacLNSt+x+2d9l0Dz/jyg08nwtORd8HlU9ru4dVFA== lucas@hedwig",
     "home-phone": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILqggWZJUgCELDtgl7bZu2Mpk16jVwFkkE5Ue5KVv/Ku lucas@pixel-9",
     "work-laptop-mac": "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBKcZKP0pEyYQ5A+AjD491xabwW2bxD8bRfd8K82d6hoZiRI177/cA56e8Xc+L+bapCcBiLpM039tKxreH6ziPUOitcaKFB4/6mw6CHEt44bBTHWXSV1emwWowvZsRhJTEA== slb@googoo-macbook",
     "kid-macbook": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFFA3vj3li8eP5nxZtaaBOrrcxEHEC+EHYpVkSveGByA lucas@kid-air"
