@@ -40,22 +40,26 @@
       # (float, resize, center, pin across workspaces) or tile it back in.
       (pkgs.writeShellApplication {
         name = "hypr-window-pop";
-        runtimeInputs = [ pkgs.jq ];
         text = ''
           width=''${1:-1300}
           height=''${2:-900}
 
-          read -r pinned addr < <(hyprctl activewindow -j | jq -r '"\(.pinned // false) \(.address // "")"')
-          [[ -n $addr ]] || exit 0
-          window="address:$addr"
-
-          if [[ $pinned == "true" ]]; then
-            hyprctl --batch \
-              "dispatch pin $window ; dispatch togglefloating $window ; dispatch tagwindow -pop $window"
-          else
-            hyprctl --batch \
-              "dispatch togglefloating $window ; dispatch resizewindowpixel exact $width $height,$window ; dispatch centerwindow ; dispatch pin $window ; dispatch alterzorder top,$window ; dispatch tagwindow +pop $window"
-          fi
+          hyprctl eval "
+            local win = hl.get_active_window()
+            if not win then return end
+            if win.pinned then
+              hl.dispatch(hl.dsp.window.pin({ window = win, action = 'toggle' }))
+              hl.dispatch(hl.dsp.window.float({ window = win, action = 'toggle' }))
+              hl.dispatch(hl.dsp.window.tag({ window = win, tag = '-pop' }))
+            else
+              hl.dispatch(hl.dsp.window.float({ window = win, action = 'toggle' }))
+              hl.dispatch(hl.dsp.window.resize({ window = win, x = $width, y = $height, relative = false }))
+              hl.dispatch(hl.dsp.window.center())
+              hl.dispatch(hl.dsp.window.pin({ window = win, action = 'toggle' }))
+              hl.dispatch(hl.dsp.window.alter_zorder({ window = win, mode = 'top' }))
+              hl.dispatch(hl.dsp.window.tag({ window = win, tag = '+pop' }))
+            end
+          "
         '';
       })
 
@@ -66,8 +70,8 @@
 
     wayland.windowManager.hyprland = {
       enable = true;
-      configType = "hyprlang";
-      settings = import ./hyprland.nix;
+      configType = "lua";
+      extraConfig = builtins.readFile ./hyprland.lua;
 
       # Installed at the NixOS level
       package = null;
