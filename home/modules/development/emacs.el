@@ -107,5 +107,6 @@
                                    space-before-tab lines-tail)
                 whitespace-line-column 88))
 
+(use-package agent-shell)
 (use-package direnv)
 (use-package eglot)

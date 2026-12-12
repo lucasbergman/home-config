@@ -33,6 +33,7 @@
           in
           (pkgs.emacsPackagesFor emacsPackage).emacsWithPackages (
             epkgs: with epkgs; [
+              agent-shell
               bazel
               crux
               direnv
