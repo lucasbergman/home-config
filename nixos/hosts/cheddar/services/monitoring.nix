@@ -9,6 +9,7 @@ let
   dataDirectory = "/data/prometheus";
   grafanaDataDirectory = "/data/grafana";
   textfileDir = "/run/prometheus-node-exporter";
+  nebulaMetricsPort = 9102;
   mkYAML =
     name: path: attrs:
     pkgs.writeText name (builtins.toJSON (import path attrs));
@@ -26,12 +27,22 @@ in
     secretPath = "projects/bergmans-services/secrets/pagerduty-key/versions/1";
   };
 
+  services.nebula.networks.bergnet.settings.stats = {
+    type = "prometheus";
+    listen = "[::1]:${toString nebulaMetricsPort}";
+    path = "/metrics";
+    namespace = "nebula";
+    interval = "10s";
+    message_metrics = true;
+  };
+
   services.prometheus = {
     enable = true;
     listenAddress = "10.7.1.4";
     ruleFiles = [
       (mkYAML "firewall.rules" ./monitoring_firewall.nix { })
       (mkYAML "mail.rules" ./monitoring_mail.nix { inherit lib; })
+      (mkYAML "nebula.rules" ./monitoring_nebula.nix { inherit lib; })
       (mkYAML "prober_smartmouse.rules" ./monitoring_prober_smartmouse.nix { })
     ];
 
@@ -47,6 +58,18 @@ in
       {
         job_name = "node";
         static_configs = [ { targets = [ "[::1]:${toString promcfg.exporters.node.port}" ]; } ];
+        relabel_configs = [
+          {
+            source_labels = [ "__address__" ];
+            regex = "(.+):(.*)$";
+            target_label = "instance";
+            replacement = "cheddar:$2";
+          }
+        ];
+      }
+      {
+        job_name = "nebula";
+        static_configs = [ { targets = [ "[::1]:${toString nebulaMetricsPort}" ]; } ];
         relabel_configs = [
           {
             source_labels = [ "__address__" ];
