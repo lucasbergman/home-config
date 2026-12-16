@@ -6,8 +6,8 @@
 }:
 
 let
-  version = "2.8.0-6733682917113856";
-  hash = "sha256-e6o2uqsoXLRhAa+Vi4975jBUWNuaRNiz0JONYfOFl9c=";
+  version = "2.10.0-5643617398816768";
+  hash = "sha256-+V1gNio0LnoZGGgltN3lfVAx650cggUZqWftL8gk0J0=";
   weirdURLHash = "j0qc3";
 
   unwrapped = stdenv.mkDerivation {

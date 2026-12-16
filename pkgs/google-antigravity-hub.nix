@@ -6,8 +6,8 @@
 }:
 
 let
-  version = "2.34.0-5887025308631040";
-  hash = "sha256-R4xo+Gye9hpQIYWjnpzuxmsSdqalOxkaGbDZzoaYNts=";
+  version = "2.41.1-6030960702128128";
+  hash = "sha256-2bpA/8ZzPGzhnOUuPcuSw1RQWowg8dp1OLENZZHKKDk=";
 
   unwrapped = stdenv.mkDerivation {
     pname = "google-antigravity-hub-unwrapped";
