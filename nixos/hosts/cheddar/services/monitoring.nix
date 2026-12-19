@@ -41,7 +41,7 @@ in
     listenAddress = "10.7.1.4";
     ruleFiles = [
       (mkYAML "firewall.rules" ./monitoring_firewall.nix { })
-      (mkYAML "health.rules" ./monitoring_health.nix { })
+      (mkYAML "health.rules" ./monitoring_health.nix { inherit lib; })
       (mkYAML "mail.rules" ./monitoring_mail.nix { inherit lib; })
       (mkYAML "nebula.rules" ./monitoring_nebula.nix { inherit lib; })
       (mkYAML "prober_smartmouse.rules" ./monitoring_prober_smartmouse.nix { })

@@ -240,39 +240,62 @@ in
     }
     {
       name = "node_health";
-      rules = [
-        {
-          record = "node:last_boot_time_seconds";
-          expr = "node_boot_time_seconds";
-        }
-        # Using node_boot_time_seconds and ... preserves node_boot_time_seconds as
-        # the metric value instead of the change count (usually 1.0). That way $value
-        # in the annotation is the Unix timestamp of the boot time.
-        {
-          alert = "node_rebooted";
-          expr = "node_boot_time_seconds and changes(node_boot_time_seconds[1h]) > 0";
-          for = "5m";
-          labels = {
-            severity = "notify";
-          };
-          annotations = {
-            summary = "Node {{ $labels.instance }} has rebooted";
-            description = "Node {{ $labels.instance }} rebooted at {{ $value | humanizeTimestamp }}";
-          };
-        }
-        {
-          alert = "TargetDown";
-          expr = "up < 1";
-          for = "15m";
-          labels = {
-            severity = "notify";
-          };
-          annotations = {
-            summary = "Prometheus target {{ $labels.instance }} ({{ $labels.job }}) is down";
-            description = "Scrape target {{ $labels.instance }} in job {{ $labels.job }} has been unreachable for 15m.";
-          };
-        }
-      ];
+      rules =
+        let
+          criticalServices = [
+            "home-assistant.service"
+            "nebula@bergnet.service"
+            "nginx.service"
+            "unbound.service"
+            "zfs-zed.service"
+          ];
+          criticalServicesRegex = lib.concatMapStringsSep "|" lib.escapeRegex criticalServices;
+        in
+        [
+          {
+            record = "node:last_boot_time_seconds";
+            expr = "node_boot_time_seconds";
+          }
+          # Using node_boot_time_seconds and ... preserves node_boot_time_seconds as
+          # the metric value instead of the change count (usually 1.0). That way $value
+          # in the annotation is the Unix timestamp of the boot time.
+          {
+            alert = "node_rebooted";
+            expr = "node_boot_time_seconds and changes(node_boot_time_seconds[1h]) > 0";
+            for = "5m";
+            labels = {
+              severity = "notify";
+            };
+            annotations = {
+              summary = "Node {{ $labels.instance }} has rebooted";
+              description = "Node {{ $labels.instance }} rebooted at {{ $value | humanizeTimestamp }}";
+            };
+          }
+          {
+            alert = "TargetDown";
+            expr = "up < 1";
+            for = "15m";
+            labels = {
+              severity = "notify";
+            };
+            annotations = {
+              summary = "Prometheus target {{ $labels.instance }} ({{ $labels.job }}) is down";
+              description = "Scrape target {{ $labels.instance }} in job {{ $labels.job }} has been unreachable for 15m.";
+            };
+          }
+          {
+            alert = "SystemdServiceDown";
+            expr = ''node_systemd_unit_state{name=~`${criticalServicesRegex}`,state="active"} == 0'';
+            for = "5m";
+            labels = {
+              severity = "mail";
+            };
+            annotations = {
+              summary = "Service {{ $labels.name }} on {{ $labels.instance }} is down";
+              description = "{{ $labels.name }} has not been in active state for 5m.";
+            };
+          }
+        ];
     }
     {
       name = "home_wan";
