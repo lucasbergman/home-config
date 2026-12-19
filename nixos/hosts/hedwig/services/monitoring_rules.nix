@@ -106,14 +106,14 @@ in
         }
         {
           alert = "node_disk_smart";
-          expr = "delta({__name__=~'node:disk:[^:]+:raw'}[1h]) > 0";
+          expr = "{__name__=~'node:disk:[^:]+:raw'} and delta({__name__=~'node:disk:[^:]+:raw'}[1h]) > 0";
           for = "1m";
           labels = {
             severity = "notify";
           };
           annotations = {
             summary = "Drive {{ $labels.device }} reports a SMART issue";
-            description = "{{ $labels.__name__ }} has increased in the last hour for drive {{ $labels.device }}";
+            description = "{{ $labels.__name__ }} increased to {{ $value }} in the last hour for drive {{ $labels.device }}";
           };
         }
       ];
