@@ -1,6 +1,14 @@
 { ... }:
 {
   modules = {
+    matrix_https = {
+      prober = "http";
+      timeout = "5s";
+      http = {
+        fail_if_not_ssl = true;
+        fail_if_body_not_matches_regexp = [ ''"versions"'' ];
+      };
+    };
     http_head_fast_2xx = {
       prober = "http";
       timeout = "5s";

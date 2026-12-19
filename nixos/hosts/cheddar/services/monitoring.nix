@@ -43,6 +43,7 @@ in
       (mkYAML "firewall.rules" ./monitoring_firewall.nix { })
       (mkYAML "health.rules" ./monitoring_health.nix { inherit lib; })
       (mkYAML "mail.rules" ./monitoring_mail.nix { inherit lib; })
+      (mkYAML "matrix.rules" ./monitoring_matrix.nix { })
       (mkYAML "nebula.rules" ./monitoring_nebula.nix { inherit lib; })
       (mkYAML "prober_smartmouse.rules" ./monitoring_prober_smartmouse.nix { })
     ];
@@ -151,6 +152,29 @@ in
             regex = "(.+):(.*)$";
             target_label = "instance";
             replacement = "cheddar:$2";
+          }
+        ];
+      }
+      {
+        job_name = "matrix";
+        scrape_interval = "5m";
+        metrics_path = "/probe";
+        params = {
+          module = [ "matrix_https" ];
+        };
+        static_configs = [ { targets = [ "https://matrix.bergman.house/_matrix/client/versions" ]; } ];
+        relabel_configs = [
+          {
+            source_labels = [ "__address__" ];
+            target_label = "__param_target";
+          }
+          {
+            source_labels = [ "__param_target" ];
+            target_label = "instance";
+          }
+          {
+            target_label = "__address__";
+            replacement = "[::1]:${toString promcfg.exporters.blackbox.port}";
           }
         ];
       }
