@@ -26,19 +26,6 @@ in
 {
   groups = [
     {
-      name = "unifi_controller";
-      rules =
-        builtins.map
-          (var: {
-            record = "unifi_controller:${var}";
-            expr = "${var}{job='unifi_jvm'}";
-          })
-          [
-            "jvm_memory_pool_bytes_used"
-            "jvm_memory_bytes_used"
-          ];
-    }
-    {
       # I caught WAN bytes metrics from unpoller running backward a few times per day
       # since I moved to the Cloud Gateway. The max_over_time(...[2m]) keeps them
       # non-decreasing, assuming things sort out in any given two-minute window.
