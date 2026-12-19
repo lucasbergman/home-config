@@ -125,6 +125,43 @@ in
               description = "{{ $value | humanize }} auth failures/sec over 15 minutes";
             };
           }
+          {
+            alert = "SMTPProbeFailed";
+            expr = ''probe_success{job="smtp_starttls"} == 0'';
+            for = "5m";
+            labels = {
+              # Route via PagerDuty since Alertmanager sends mail via localhost:25.
+              severity = "page";
+            };
+            annotations = {
+              summary = "SMTP STARTTLS probe ({{ $labels.instance }}) failed";
+              description = "Blackbox probe for {{ $labels.instance }} has been failing for 5m.";
+            };
+          }
+          {
+            alert = "SMTPCertExpiringSoon";
+            expr = ''(probe_ssl_earliest_cert_expiry{job="smtp_starttls"} - time()) / 86400 < 27'';
+            for = "2h";
+            labels = {
+              severity = "mail";
+            };
+            annotations = {
+              summary = "SMTP TLS certificate for {{ $labels.instance }} expiring in {{ $value | printf \"%.0f\" }} days";
+              description = "TLS certificate served by {{ $labels.instance }} expires in less than 27 days.";
+            };
+          }
+          {
+            alert = "SMTPCertExpiringVerySoon";
+            expr = ''(probe_ssl_earliest_cert_expiry{job="smtp_starttls"} - time()) / 86400 < 5'';
+            for = "1h";
+            labels = {
+              severity = "page";
+            };
+            annotations = {
+              summary = "SMTP TLS certificate for {{ $labels.instance }} expiring in {{ $value | printf \"%.0f\" }} days";
+              description = "TLS certificate served by {{ $labels.instance }} expires in less than 5 days.";
+            };
+          }
         ]
       ];
     }

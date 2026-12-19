@@ -9,5 +9,23 @@
         fail_if_not_ssl = true;
       };
     };
+    smtp_starttls = {
+      prober = "tcp";
+      timeout = "5s";
+      tcp = {
+        query_response = [
+          { expect = "^220 .* ESMTP"; }
+          { send = "EHLO cheddar.bergmans.us\r"; }
+          { expect = "^250-STARTTLS"; }
+          { expect = "^250 "; }
+          { send = "STARTTLS\r"; }
+          { expect = "^220"; }
+          { starttls = true; }
+          { send = "EHLO cheddar.bergmans.us\r"; }
+          { expect = "^250 "; }
+          { send = "QUIT\r"; }
+        ];
+      };
+    };
   };
 }
