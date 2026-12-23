@@ -34,13 +34,13 @@
         }
         {
           alert = "SmartmouseCertExpiringSoon";
-          expr = "smartmouse:probe_cert_expiry_days < 30";
+          expr = "smartmouse:probe_cert_expiry_days < 28";
           labels = {
             severity = "mail";
           };
           annotations = {
             summary = "smartmousetravel.com cert expiring soon";
-            description = "smartmousetravel.com cert expiring in <30d";
+            description = "smartmousetravel.com cert expiring in <28d";
           };
         }
         {
