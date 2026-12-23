@@ -40,7 +40,7 @@
           "custom/logo" = {
             format = ""; # nf-linux-nixos
             tooltip = false;
-            on-click = "pkill -x wofi || wofi --show drun --prompt 'Search...'";
+            on-click = "pkill -x wofi || wofi --show drun,run --prompt 'Search...'";
           };
 
           "hyprland/workspaces" = {

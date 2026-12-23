@@ -117,7 +117,7 @@
         width = 480;
         height = 360;
         prompt = "Search...";
-        show = "drun";
+        show = "drun,run";
         insensitive = true;
         allow_images = true;
         image_size = 24;

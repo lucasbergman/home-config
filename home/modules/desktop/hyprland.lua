@@ -9,7 +9,7 @@ hl.monitor({
 
 local mainMod = "SUPER"
 local terminal = "ghostty"
-local menu = "pkill -x wofi || wofi --show drun --prompt 'Search...'"
+local menu = "pkill -x wofi || wofi --show drun,run --prompt 'Search...'"
 
 hl.config({
   xwayland = {
